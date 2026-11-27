@@ -2,8 +2,8 @@
    (The contact form sends its fields to Web3Forms, which e-mails them to us - privacy.html#messages.)
 
    ====== LAUNCH NEWS ======
-   NEWS.formUrl : the Lemon Squeezy e-mail sign-up address. Once e-mail sign-ups work in Lemon Squeezy, put
-                  "https://sheetwiseeng.lemonsqueezy.com/email-subscribe/external" here (and update privacy.html#news).
+   NEWS.formUrl : an outside e-mail list sign-up address (none since 2026-11-27: the Lemon Squeezy list never opened). If one is ever
+                  used, privacy.html#news must say so first. https only.
                   "" = the box sends the address to our Gmail through Web3Forms (CONTACT.key below), subject
                   "MathSheet launch news: new sign-up". Keep those e-mails: they are the launch list. */
 var NEWS = { formUrl: "" };
@@ -15,33 +15,34 @@ var CONTACT = { key: "7e087e4b-5e73-433a-a0cc-3b1182cb698f" };
 
 /*
 
-   ====== SHOP SETTINGS - the ONE place to switch on real sales ======
-   checkoutUrl : the Lemon Squeezy checkout link of the MathSheet product (Lemon Squeezy > Products > MathSheet > Share).
-                 It must start with https:// and be a lemonsqueezy.com address. Leave "" until the store is approved (pre-launch mode).
-   downloadUrl : the link to the signed MathSheet installer (Lemon Squeezy file link or GitHub Release asset). Leave "" until it exists.
-   installer   : the installer file name, and sha256 : its SHA-256 checksum - copy both from SHA256SUMS.txt in the release folder
-                 (folder WindowsApp/release/vX.Y, made by release.ps1). Change all four lines together for every release.
-   While a link is "", its buttons say "Coming soon" and do not pretend to work. */
+   ====== DOWNLOAD SETTINGS - the ONE place to switch the site on (v1.42, 2026-11-27: no shop - free keys by e-mail) ======
+   downloadUrl : the link to the MathSheet installer (a GitHub Release asset of sheetwise/sheetwise.github.io), https only.
+                 Leave "" until it exists (pre-launch mode: buttons say "Coming soon", the launch-news box shows).
+                 Once set, the Download buttons AND the "Get your free license key" buttons (they go to download.html#key) switch on
+                 and the pre-launch notes and launch-news box go away.
+   installer   : the installer file name, and sha256 : its SHA-256 checksum (WindowsApp/release/vX.Y.../SHA256SUMS.txt). Change
+                 downloadUrl, version, installer and sha256 together for every release.
+   checkoutUrl : not used (Lemon Squeezy is closing; there is no shop). */
 var SHOP = {
   checkoutUrl: "",
-  downloadUrl: "",
-  price: "$99",
-  version: "1.36",
-  installer: "MathSheet-Setup-1.36.exe",
-  sha256: ""
+  downloadUrl: "https://github.com/sheetwise/sheetwise.github.io/releases/download/v1.42/MathSheet-Setup-1.42.exe",
+  price: "",
+  version: "1.42",
+  installer: "MathSheet-Setup-1.42.exe",
+  sha256: "1AE9A5E6BAE2616C8ABA88A8A9D42094DA3C1263810AA7A040016ED13A5BE97F"
 };
 
 (function () {
   document.documentElement.className += " js";
   function ok(u, host) { return /^https:\/\//.test(u) && (!host || u.indexOf(host) > 0); }
 
-  /* Buy buttons: <a data-buy>. Without a checkout link they show "Coming soon". */
-  var buy = ok(SHOP.checkoutUrl, "lemonsqueezy.com");
+  /* "Get your free license key" buttons: <a data-buy href="download.html#key">. v1.42: no shop - they switch on with the download
+     (they keep their own link to the key steps). Before that they show "Coming soon". */
+  var dl = ok(SHOP.downloadUrl), buy = dl;
   [].forEach.call(document.querySelectorAll("[data-buy]"), function (a) {
-    if (buy) { a.href = SHOP.checkoutUrl; a.className = a.className.replace(/\bsoon\b/, "primary"); a.textContent = a.getAttribute("data-buy") || ("Buy MathSheet - " + SHOP.price); a.removeAttribute("aria-disabled"); }
+    if (buy) { a.className = a.className.replace(/\bsoon\b/, "primary"); a.textContent = a.getAttribute("data-buy") || "Get your free license key"; a.removeAttribute("aria-disabled"); }
   });
   /* Download buttons: <a data-download>. */
-  var dl = ok(SHOP.downloadUrl);
   [].forEach.call(document.querySelectorAll("[data-download]"), function (a) {
     if (dl) { a.href = SHOP.downloadUrl; a.className = a.className.replace(/\bsoon\b/, a.getAttribute("data-style") || "secondary"); a.textContent = a.getAttribute("data-download") || "Download free trial"; a.removeAttribute("aria-disabled"); }
   });
@@ -52,9 +53,9 @@ var SHOP = {
   [].forEach.call(document.querySelectorAll("[data-when-prelaunch]"), function (e) { if (buy) e.hidden = true; });
   [].forEach.call(document.querySelectorAll("a[aria-disabled='true']"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
 
-  /* Launch news sign-up: <form data-signup>. With NEWS.formUrl it posts to Lemon Squeezy; otherwise Web3Forms
+  /* Launch news sign-up: <form data-signup>. With NEWS.formUrl it posts there; otherwise Web3Forms
      e-mails the address to us (CONTACT.key). <... data-signup-off> is the e-mail-us fallback. */
-  var news = ok(NEWS.formUrl, "lemonsqueezy.com");
+  var news = ok(NEWS.formUrl);
   var ckey = /^[0-9a-f-]{36}$/i.test(CONTACT.key);
   [].forEach.call(document.querySelectorAll("form[data-signup]"), function (f) {
     if (news) { f.action = NEWS.formUrl; ["access_key", "from_name", "subject", "botcheck"].forEach(function (n) { if (f[n]) f.removeChild(f[n]); }); f.hidden = false; return; }
