@@ -260,3 +260,14 @@ dialog.lightbox .x { position: fixed; top: 14px; right: 18px; font: 600 15px var
 .clips figcaption { margin-top: 8px; font-size: .95rem; color: var(--ink2); }
 @media (max-width: 960px) { .clips { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .clips { grid-template-columns: 1fr; } }
+/* video lessons (videos.html) */
+.vids { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
+.vid { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.vid > a img { display: block; width: 100%; height: auto; }
+.vid .in { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.vid h3 { margin: 4px 0 8px; }
+.vid p { margin: 0 0 6px; color: var(--ink2); }
+.vid .btns { margin: auto 0 0; padding-top: 14px; }
+.vid .btn { min-height: 40px; padding: 8px 18px; font-size: 15px; }
+.nextparts { columns: 2; margin-top: 10px; }
+@media (max-width: 760px) { .vids { grid-template-columns: 1fr; } .nextparts { columns: 1; } }
