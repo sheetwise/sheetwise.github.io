@@ -25,11 +25,11 @@ var CONTACT = { key: "7e087e4b-5e73-433a-a0cc-3b1182cb698f" };
    checkoutUrl : not used (Lemon Squeezy is closing; there is no shop). */
 var SHOP = {
   checkoutUrl: "",
-  downloadUrl: "https://github.com/sheetwise/sheetwise.github.io/releases/download/v1.42/MathSheet-Setup-1.42.exe",
+  downloadUrl: "https://github.com/sheetwise/sheetwise.github.io/releases/download/v1.43/MathSheet-Setup-1.43.exe",
   price: "",
-  version: "1.42",
-  installer: "MathSheet-Setup-1.42.exe",
-  sha256: "1AE9A5E6BAE2616C8ABA88A8A9D42094DA3C1263810AA7A040016ED13A5BE97F"
+  version: "1.43",
+  installer: "MathSheet-Setup-1.43.exe",
+  sha256: "54DB128F459151EEC833C00E0B363C4E30D3A22BFE13DAC3DFF30ADF965A23A0"
 };
 
 (function () {
