@@ -44,7 +44,21 @@
     <p class="eyebrow">Download</p>
     <h1>Get MathSheet free for your first year.</h1>
     <p class="lead">Introductory offer: every feature, $0, no credit card. Download it, then get your free license key by e-mail - <a href="#key">see below</a>.</p>
-    <div class="btns"><a class="btn soon" href="download.html" data-download="Download MathSheet for Windows" data-style="primary" aria-disabled="true">Download - coming soon</a></div>
+    <form class="signup getdl" id="get" data-getdl action="https://api.web3forms.com/submit" method="post" hidden>
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="from_name" value="mathsheet.net download">
+      <input type="hidden" name="subject" value="MathSheet download">
+      <input type="hidden" name="version" value="">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <div class="fields">
+        <div><label for="gd-email">Your e-mail address</label><input id="gd-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <button class="btn primary" type="submit">Download MathSheet for Windows</button>
+      </div>
+      <label class="tick"><input type="checkbox" name="news" value="yes"> Also send me MathSheet news (new versions, new video lessons)</label>
+      <p class="note">We use your address to help you install MathSheet and get your free license key. We never sell or share it - see the <a href="privacy.html#download">privacy policy</a>.</p>
+      <p class="result" role="status" aria-live="polite"></p>
+    </form>
+    <div class="btns" data-getdl-off><a class="btn soon" href="download.html" data-download="Download MathSheet for Windows" data-style="primary" aria-disabled="true">Download - coming soon</a></div>
     <p class="note">Version 1.43 &middot; Windows 10 or 11, 64-bit</p>
     <p class="note" data-when-prelaunch>The installer is being prepared and will be published here. <a href="index.html#news">Get the launch news</a> to hear when it is ready.</p>
   </div>

@@ -203,6 +203,12 @@ dialog.lightbox .x { position: fixed; top: 14px; right: 18px; font: 600 15px var
 .signup input:focus { outline: 3px solid #8fb4e6; outline-offset: 1px; border-color: var(--blue); }
 .signup .btn { font: inherit; font-weight: 600; cursor: pointer; }
 .signup .note { margin: 12px 0 0; }
+/* Download page: e-mail box before the download (2026-12-18) */
+.getdl { max-width: 620px; margin: 26px auto 16px; text-align: left; }
+.getdl .fields { grid-template-columns: 1fr auto; }
+.getdl .tick { display: flex; gap: 10px; align-items: center; margin: 14px 0 0; font-weight: 400; font-size: 15px; cursor: pointer; }
+.getdl .tick input { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; flex: none; }
+.getdl .btn:disabled { opacity: .6; cursor: wait; }
 .contact { display: grid; gap: 16px; max-width: 640px; }
 .contact .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .contact label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }

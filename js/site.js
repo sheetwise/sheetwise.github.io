@@ -22,8 +22,13 @@ var CONTACT = { key: "7e087e4b-5e73-433a-a0cc-3b1182cb698f" };
                  and the pre-launch notes and launch-news box go away.
    installer   : the installer file name, and sha256 : its SHA-256 checksum (WindowsApp/release/vX.Y.../SHA256SUMS.txt). Change
                  downloadUrl, version, installer and sha256 together for every release.
-   checkoutUrl : not used (Lemon Squeezy is closing; there is no shop). */
+   checkoutUrl : not used (Lemon Squeezy is closing; there is no shop).
+   askEmail    : true = the visitor types an e-mail address on the Download page before the download starts (2026-12-18). Web3Forms
+                 e-mails it to our Gmail, subject "MathSheet download: <address>" (CONTACT.key; privacy.html#download says so). The
+                 Download buttons on other pages then go to download.html#get. If the address cannot be sent, the download starts
+                 anyway. false = every Download button is the direct link again. */
 var SHOP = {
+  askEmail: true,
   checkoutUrl: "",
   downloadUrl: "https://github.com/sheetwise/sheetwise.github.io/releases/download/v1.43/MathSheet-Setup-1.43.exe",
   price: "",
@@ -43,9 +48,37 @@ var SHOP = {
     if (buy) { a.className = a.className.replace(/\bsoon\b/, "primary"); a.textContent = a.getAttribute("data-buy") || "Get your free license key"; a.removeAttribute("aria-disabled"); }
   });
   /* Download buttons: <a data-download>. */
+  var gate = dl && SHOP.askEmail && /^[0-9a-f-]{36}$/i.test(CONTACT.key) && !!(window.fetch && window.FormData);
   [].forEach.call(document.querySelectorAll("[data-download]"), function (a) {
-    if (dl) { a.href = SHOP.downloadUrl; a.className = a.className.replace(/\bsoon\b/, a.getAttribute("data-style") || "secondary"); a.textContent = a.getAttribute("data-download") || "Download free trial"; a.removeAttribute("aria-disabled"); }
+    if (dl) { a.href = gate ? "download.html#get" : SHOP.downloadUrl; a.className = a.className.replace(/\bsoon\b/, a.getAttribute("data-style") || "secondary"); a.textContent = a.getAttribute("data-download") || "Download free trial"; a.removeAttribute("aria-disabled"); }
   });
+  /* Download page, e-mail box: <form data-getdl> sends the address to our Gmail through Web3Forms, then starts the download.
+     <... data-getdl-off> is the plain Download button, shown when the box is off. A visitor is never kept from the download by a
+     sending fault: it starts either way. */
+  [].forEach.call(document.querySelectorAll("form[data-getdl]"), function (f) {
+    if (!gate) return;
+    f.access_key.value = CONTACT.key; f.version.value = SHOP.version; f.hidden = false;
+    var res = f.querySelector(".result"), btn = f.querySelector("button[type=submit]");
+    function start() {
+      res.className = "result ok"; res.textContent = "Thank you - your download is starting. If it does not start, ";
+      var a = document.createElement("a"); a.href = SHOP.downloadUrl; a.textContent = "click here"; res.appendChild(a);
+      res.appendChild(document.createTextNode(". Then follow the steps below."));
+      btn.disabled = false;
+      window.location.href = SHOP.downloadUrl;
+    }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fd = new FormData(f);
+      fd.set("subject", "MathSheet download: " + f.email.value);
+      fd.set("news", f.news.checked ? "yes" : "no");
+      btn.disabled = true; res.className = "result"; res.textContent = "One moment...";
+      var done = false;
+      function go() { if (!done) { done = true; start(); } }
+      fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: fd }).then(go, go);
+      setTimeout(go, 8000);
+    });
+  });
+  [].forEach.call(document.querySelectorAll("[data-getdl-off]"), function (e) { if (gate) e.hidden = true; });
   /* installer name + checksum on the Download page */
   [].forEach.call(document.querySelectorAll("[data-installer-name]"), function (e) { if (SHOP.installer) e.textContent = SHOP.installer; });
   if (/^[0-9a-fA-F]{64}$/.test(SHOP.sha256)) [].forEach.call(document.querySelectorAll("[data-sha256]"), function (e) { e.textContent = SHOP.sha256.toUpperCase(); });
