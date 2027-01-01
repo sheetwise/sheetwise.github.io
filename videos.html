@@ -51,7 +51,7 @@
 <section style="padding-top:30px">
   <div class="wrap">
     <h2>Buck Converter 1: Large Signal</h2>
-    <p>The example in every part: 36 to 60 V in (48 V nominal), 12 V out, 8 A, 300 kHz, continuous conduction mode.</p>
+    <p>The example in every part: 36 to 60 V in (48 V nominal), 12 V out, 8 A, 300 kHz, in continuous conduction mode. Part 7 takes the load down to 0.5 A, where it becomes discontinuous.</p>
     <div class="vids">
       <article class="vid">
         <a href="https://youtu.be/kvkoDFJkvtk" rel="noopener" aria-label="Watch part 1 on YouTube: The duty cycle"><img src="images/videos/bls1.jpg" width="640" height="360" alt="Part 1: The duty cycle" loading="lazy" decoding="async"></a>
@@ -107,10 +107,19 @@
           <div class="btns"><a class="btn primary" href="https://youtu.be/br7BwvAdVgE" rel="noopener">Watch on YouTube</a> <a class="btn secondary" href="downloads/worksheets/buck-ls6-real-duty-cycle.msheet" download>Download the worksheet</a></div>
         </div>
       </article>
+      <article class="vid">
+        <a href="https://youtu.be/dGTXAHOFtXg" rel="noopener" aria-label="Watch part 7 on YouTube: Light load, DCM"><img src="images/videos/bls7.jpg" width="640" height="360" alt="Part 7: Light load, DCM" loading="lazy" decoding="async"></a>
+        <div class="in">
+          <p class="eyebrow">Part 7 &middot; 13:49</p>
+          <h3>Light load, DCM</h3>
+          <p>Take the load away until the inductor current reaches zero. Find the load where it happens, work out the new duty cycle from volt-second balance and the average current, and see why 25% becomes 14% at half an amp.</p>
+          <div class="btns"><a class="btn primary" href="https://youtu.be/dGTXAHOFtXg" rel="noopener">Watch on YouTube</a> <a class="btn secondary" href="downloads/worksheets/buck-ls7-light-load-dcm.msheet" download>Download the worksheet</a></div>
+        </div>
+      </article>
     </div>
     <h3 style="margin-top:34px">Coming next</h3>
-    <ol class="nextparts" start="7">
-      <li>Light load, DCM</li><li>Start-up and big load steps</li>
+    <ol class="nextparts" start="8">
+      <li>Start-up and big load steps</li>
     </ol>
   </div>
 </section>
